@@ -82,31 +82,32 @@ Focus Score (%) + Latency Output
 ```bash
 brainbuddy_AI/
 │
-├── app/
+├── app/                    # FastAPI 서빙
 │   ├── main.py
-│   └── services/
-│       ├── preprocessor.py
-│       └── inference.py
+│   └── services/           # preprocessor.py, inference.py
 │
+├── preprocessing/          # 프레임 추출 + CLIP 제로샷 라벨링
+│   ├── extract_frames.py
+│   ├── labeling.py
+│   ├── clip1_1.py ~ clip1_4.py   # 제로샷 라벨링 -> linear probe 추론 4단계
+│   ├── clip2_1.py                # labels_final.csv 기반 그룹 분할/검증
+│   └── labels/                   # 라벨링 결과 CSV
+│
+├── models/                 # cnn_encoder, engagement_model, face_crop
+├── datasets/               # VideoFolderDataset
+├── EDA/                    # t-SNE, UMAP, 조도 차이 분석
 ├── scripts/
-│   └── export_onnx.py
+│   └── export_onnx.py      # 학습 모델 -> ONNX 변환
 │
-├── onnx_model/
-│
-├── preprocessing/
-│   ├── clip1_1.py
-│   ├── clip1_2.py
-│   ├── clip1_3.py
-│   └── clip1_4.py
-│
-├── models/
-├── datasets/
-├── EDA/
-│
-├── train.py
-├── real_time.py
+├── train.py                # 학습
+├── evaluate.py             # 학습된 모델 평가
+├── real_time.py            # 웹캠 실시간 추론
+├── docs/                   # 수상 내역 등
 └── requirements.txt
 ```
+
+`onnx_model/` 과 체크포인트는 산출물이라 저장소에 없다. `train.py` 로 학습한
+뒤 `scripts/export_onnx.py` 를 돌리면 생긴다.
 
 ---
 
