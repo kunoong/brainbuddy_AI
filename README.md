@@ -1,6 +1,6 @@
 # 🧠 BrainBuddy — Real-time Human Focus Analytics System
 
-> **K-SoftVation Showcase 2025 — Grand Prize** (Minister of Science and ICT Award)
+> **K-SoftVation Showcase 2025 — Grand Prize** (IITP President's Award · 정보통신기획평가원장상)
 > Real-time human focus analytics system with optimized AI inference serving and WebSocket-based streaming architecture.
 
 ---
@@ -34,14 +34,12 @@ The system combines:
 
 # 🚀 Key Highlights
 
-| Metric            | Result                             |
-| ----------------- | ---------------------------------- |
-| AUC               | **0.997**                          |
-| F1-Score          | **0.963**                          |
-| Accuracy          | 0.9505                             |
-| Recall            | 0.9778                             |
-| CPU Latency       | **~890ms**                         |
-| Serving Framework | FastAPI + WebSocket + ONNX Runtime |
+| Item      | Detail                                                                 |
+| --------- | ---------------------------------------------------------------------- |
+| Serving   | FastAPI + WebSocket + ONNX Runtime, CPU end-to-end **~890ms**          |
+| Labeling  | CLIP (ViT-B/32) 4-stage automatic labeling for noisy AI Hub labels     |
+| Award     | K-SoftVation Showcase 2025 **Grand Prize** (정보통신기획평가원장상)       |
+| Follow-up | Label validity re-checked in my CS thesis — see Limitations below |
 
 ---
 
@@ -248,11 +246,11 @@ collections.deque(maxlen=30)
 
 | Metric                | Score  |
 | --------------------- | ------ |
-| AUC                   | 0.997  |
-| F1-Score              | 0.963  |
-| Accuracy              | 0.9505 |
-| Recall                | 0.9778 |
 | CPU Inference Latency | ~890ms |
+
+Classification scores measured during the bootcamp (e.g. AUC) are **not reported here**:
+they were computed against the CLIP-generated labels, which later turned out not to reflect
+the true focus state (see Limitations below).
 
 ---
 
@@ -322,9 +320,21 @@ This project taught me that reliable AI systems depend not only on model accurac
 
 ---
 
+# ⚠️ Limitations — what I found afterwards
+
+In my CS undergraduate thesis (2026), I re-checked the CLIP-based automatic labels against the
+original state annotations of the AI Hub dataset, which were already encoded in the file names.
+Agreement was very low (accuracy 0.4515, Cohen's κ 0.0059): the labels did not reflect the intended
+focus state. Offline scores computed on these labels therefore say nothing about real-world accuracy,
+and the labeling approach was not adopted in the final service.
+
+What I learned: validate labels against an independent reference before trusting any metric computed on them.
+
+---
+
 # 👤 Author
 
-### Kunoong
+### Kunwoong Lee (이건웅)
 
 Applied AI Engineer focused on:
 
